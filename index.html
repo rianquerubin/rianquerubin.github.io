@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rian Mae N. Querubin</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* ===== LOGIN SCREEN ===== */
+    #loginScreen {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80')
+        no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      backdrop-filter: brightness(0.8);
+    }
+
+    #loginBox {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 40px;
+      border-radius: 15px;
+      width: 320px;
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    #loginBox h2 {
+      margin-bottom: 10px;
+    }
+
+    #loginBox p {
+      font-size: 13px;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    #loginBox a {
+      color: cyan;
+      text-decoration: none;
+    }
+
+    #loginBox input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+
+    #loginBox button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 5px;
+    }
+
+    #loginBox button:hover {
+      background: #0056b3;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background: white;
+      color: black;
+      margin-top: 10px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .social-btn:hover {
+      background: #eee;
+    }
+
+    .social-btn img {
+      width: 20px;
+      margin-right: 8px;
+    }
+
+    /* ===== MAIN WEBSITE ===== */
+    #mainContent {
+      display: none;
+    }
+
+    body {
+      background: url('https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1920&q=80')
+        no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: cyan;
+      letter-spacing: 2px;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: cyan;
+    }
+
+    section {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    section.active {
+      display: flex;
+      animation: fadeIn 0.7s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      text-shadow: 0 0 20px cyan, 0 0 40px green;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px cyan; }
+      to { text-shadow: 0 0 30px lightgreen, 0 0 60px cyan; }
+    }
+
+    .hero h3 {
+      font-weight: 400;
+      margin-top: 15px;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #ccc;
+    }
+
+    .about, .goals, .contact {
+      max-width: 800px;
+    }
+
+    .about p, .goals p, .contact p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-top: 15px;
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.8);
+      text-align: center;
+      padding: 10px;
+      color: white;
+      font-size: 14px;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- LOGIN PAGE -->
+  <div id="loginScreen">
+    <div id="loginBox">
+      <h2>Create your account</h2>
+      <p>
+        By continuing, you agree to our
+        <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+      </p>
+      <input type="email" id="email" placeholder="Your email" />
+      <button onclick="login()">Continue</button>
+      <p style="margin:10px 0;">OR</p>
+      <div class="social-btn" onclick="fakeLogin('Google')">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg">
+        Continue with Google
+      </div>
+      <div class="social-btn" onclick="fakeLogin('Apple')">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apple/apple-original.svg">
+        Continue with Apple
+      </div>
+      <div class="social-btn" onclick="fakeLogin('GitHub')">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+        Continue with GitHub
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN WEBSITE -->
+  <div id="mainContent">
+    <header>
+      <div class="logo">RianWebsite</div>
+      <nav>
+        <a href="#" class="active" onclick="showSection('home', this)">Home</a>
+        <a href="#" onclick="showSection('about', this)">About Myself</a>
+        <a href="#" onclick="showSection('goals', this)">My Goals</a>
+        <a href="#" onclick="showSection('contact', this)">Contact Me</a>
+      </nav>
+    </header>
+
+    <section id="home" class="active hero">
+      <h1 id="typewriter"></h1>
+      <h3>12 HUMSS – KANT</h3>
+      <p>Ser. JhunJhun Sanday</p>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Myself</h2>
+      <p>
+        I'm <b>Rian Mae N. Querubin</b>, a Grade 12 student from <b>HUMSS-Kant</b>.
+        I’m passionate about learning and growing as a person. I value discipline, respect, and determination.
+        A smart strategy is to begin with a succinct introduction, go over your work history, showcase your accomplishments and abilities, give personal information that reveals your personality, and end with your objectives or how your capabilities may help the audience.
+      </p>
+    </section>
+
+    <section id="goals" class="goals">
+      <h2>My Goals</h2>
+      <p>
+        My Goals 
+My goals is to successful career in the future. I want to give myself and I can help my family
+      </p>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Contact Me</h2>
+      <p>📱 0931 948 9765</p>
+      <p>📧 rianquerubin@gmail.com</p>
+    </section>
+
+    <footer>
+      © 2025  Rian Mae N. Querubin | E-Tech Project
+    </footer>
+  </div>
+
+  <script>
+    function login() {
+      const email = document.getElementById('email').value;
+      if (email.trim() === '') {
+        alert('Please enter your email.');
+        return;
+      }
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      typeWriter();
+    }
+
+    function fakeLogin(provider) {
+      alert(`Logging in with ${provider}...`);
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      typeWriter();
+    }
+
+    // Typewriter effect
+    const text = "I'm Rian Mae N. Querubin";
+    let index = 0;
+    function typeWriter() {
+      if (index < text.length) {
+        document.getElementById("typewriter").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeWriter, 100);
+      }
+    }
+
+    function showSection(id, element) {
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+
+      document.querySelectorAll("nav a").forEach(link => link.classList.remove("active"));
+      element.classList.add("active");
+    }
+  </script>
+</body>
+</html>
